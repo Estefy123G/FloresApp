@@ -88,26 +88,6 @@ En la pantalla principal, pulse **Rechazos** para ver el total de bonches rechaz
 
 ---
 
-## Reglas que controla la app
-
-| # | Regla | Evidencia |
-|---|-------|-----------|
-| 1 | Caja QB: máximo 4 bonches; caja HB: máximo 8 (los rechazados no cuentan). | Secciones 4 y 5 |
-| 2 | La longitud del bonche debe estar dentro del rango de su variedad. | Sección 3 |
-| 3 | Cada bonche tiene 25 tallos, salvo los de 80 cm o más, que tienen 20. | Secciones 3 y 4 |
-| 4 | La caja muestra en tiempo real sus bonches, tallos y variedades. | Sección 4 |
-| 5 | Una caja cerrada no se edita; para reabrirla hay que indicar el motivo. | Secciones 5 y 6 |
-| 6 | No se puede cerrar una caja vacía ni una con solo bonches rechazados. | Sección 5 |
-
----
-
-## Estructura del proyecto
-
-```
-FloresApp/
-├── Models/      → Variedad, Caja (maestro), Bonche (detalle)
-├── Services/    → acceso a SQLite y reglas de negocio
-└── Views/       → Lista de cajas, Detalle de caja, Bonche, Reporte de rechazos
 ```
 
-Proyecto académico — Carrera de Ingeniería de Software, Universidad Técnica del Norte.
+Proyecto académico Desarrollado por: Estefania Salgadoo— Carrera de Ingeniería de Software, Universidad Técnica del Norte.
