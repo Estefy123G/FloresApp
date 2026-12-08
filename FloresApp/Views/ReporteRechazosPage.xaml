@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:FloresApp.Models"
+             x:Class="FloresApp.Views.ReporteRechazosPage"
+             Title="Reporte de rechazos"
+             BackgroundColor="{StaticResource Fondo}">
+
+    <CollectionView x:Name="CvDetalle" Margin="12,0" SelectionMode="None">
+        <CollectionView.ItemsLayout>
+            <LinearItemsLayout Orientation="Vertical" ItemSpacing="8" />
+        </CollectionView.ItemsLayout>
+
+        <CollectionView.Header>
+            <VerticalStackLayout Spacing="10" Padding="0,12,0,8">
+
+                <!-- Indicadores -->
+                <Border Style="{StaticResource Tarjeta}">
+                    <Grid ColumnDefinitions="*,*,*" ColumnSpacing="6">
+                        <VerticalStackLayout>
+                            <Label Text="Bonches rechazados" Style="{StaticResource Etiqueta}" />
+                            <Label x:Name="LblTotal" Text="0" Style="{StaticResource ValorGrande}"
+                                   TextColor="{StaticResource Rojo}" />
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Grid.Column="1">
+                            <Label Text="% del total" Style="{StaticResource Etiqueta}" />
+                            <Label x:Name="LblPorcentaje" Text="0 %" Style="{StaticResource ValorGrande}" />
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Grid.Column="2">
+                            <Label Text="Tallos perdidos" Style="{StaticResource Etiqueta}" />
+                            <Label x:Name="LblTallos" Text="0" Style="{StaticResource ValorGrande}" />
+                        </VerticalStackLayout>
+                    </Grid>
+                </Border>
+
+                <!-- Por causa -->
+                <Border Style="{StaticResource Tarjeta}">
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="Rechazos por causa" Style="{StaticResource TituloSeccion}" />
+                        <VerticalStackLayout x:Name="ListaCausas" Spacing="4">
+                            <BindableLayout.EmptyView>
+                                <Label Text="Sin rechazos registrados." TextColor="Gray" />
+                            </BindableLayout.EmptyView>
+                            <BindableLayout.ItemTemplate>
+                                <DataTemplate x:DataType="models:ConteoItem">
+                                    <Grid ColumnDefinitions="*,Auto">
+                                        <Label Text="{Binding Nombre}" TextColor="#212121" />
+                                        <Label Grid.Column="1" Text="{Binding Texto}" TextColor="#C62828" />
+                                    </Grid>
+                                </DataTemplate>
+                            </BindableLayout.ItemTemplate>
+                        </VerticalStackLayout>
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- Por cosechador -->
+                <Border Style="{StaticResource Tarjeta}">
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="Rechazos por cosechador" Style="{StaticResource TituloSeccion}" />
+                        <VerticalStackLayout x:Name="ListaCosechadores" Spacing="4">
+                            <BindableLayout.EmptyView>
+                                <Label Text="Sin rechazos registrados." TextColor="Gray" />
+                            </BindableLayout.EmptyView>
+                            <BindableLayout.ItemTemplate>
+                                <DataTemplate x:DataType="models:ConteoItem">
+                                    <Grid ColumnDefinitions="*,Auto">
+                                        <Label Text="{Binding Nombre}" TextColor="#212121" />
+                                        <Label Grid.Column="1" Text="{Binding Texto}" TextColor="#C62828" />
+                                    </Grid>
+                                </DataTemplate>
+                            </BindableLayout.ItemTemplate>
+                        </VerticalStackLayout>
+                    </VerticalStackLayout>
+                </Border>
+
+                <Label Text="Detalle de bonches rechazados" Style="{StaticResource TituloSeccion}" />
+            </VerticalStackLayout>
+        </CollectionView.Header>
+
+        <CollectionView.EmptyView>
+            <Label Text="No hay bonches rechazados." HorizontalTextAlignment="Center"
+                   TextColor="Gray" Margin="20" />
+        </CollectionView.EmptyView>
+
+        <CollectionView.ItemTemplate>
+            <DataTemplate x:DataType="models:RechazoItem">
+                <Border Style="{StaticResource Tarjeta}" BackgroundColor="#FFEBEE">
+                    <VerticalStackLayout Spacing="2">
+                        <Label Text="{Binding Titulo}" FontAttributes="Bold" TextColor="#212121" />
+                        <Label Text="{Binding Causa}" FontAttributes="Bold" TextColor="#C62828" />
+                        <Label Text="{Binding Origen}" FontSize="13" TextColor="#444444" />
+                        <Label Text="{Binding Medidas}" FontSize="13" TextColor="#444444" />
+                    </VerticalStackLayout>
+                </Border>
+            </DataTemplate>
+        </CollectionView.ItemTemplate>
+    </CollectionView>
+</ContentPage>

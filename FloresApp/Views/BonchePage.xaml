@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="FloresApp.Views.BonchePage"
+             Title="Bonche"
+             BackgroundColor="{StaticResource Fondo}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="12" Spacing="10">
+
+            <Border Style="{StaticResource Tarjeta}" BackgroundColor="{StaticResource VerdeClaro}">
+                <Label x:Name="LblCaja" FontAttributes="Bold" TextColor="#1B5E20" />
+            </Border>
+
+            <Border Style="{StaticResource Tarjeta}">
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="Datos del bonche" Style="{StaticResource TituloSeccion}" />
+
+                    <Label Text="Variedad" Style="{StaticResource Etiqueta}" />
+                    <Picker x:Name="PkVariedad"
+                            ItemDisplayBinding="{Binding Descripcion}"
+                            SelectedIndexChanged="OnVariedadCambiada" />
+                    <Label x:Name="LblRango" FontSize="12" TextColor="#555555" />
+
+                    <Label Text="Bloque" Style="{StaticResource Etiqueta}" />
+                    <Entry x:Name="EntBloque" Placeholder="Ej.: B-12" />
+
+                    <Label Text="Cosechador" Style="{StaticResource Etiqueta}" />
+                    <Entry x:Name="EntCosechador" Placeholder="Nombre de quien cosechó" />
+
+                    <Label Text="Longitud (cm)" Style="{StaticResource Etiqueta}" />
+                    <Entry x:Name="EntLongitud" Keyboard="Numeric" Placeholder="Ej.: 60"
+                           TextChanged="OnLongitudCambiada" />
+                    <Label x:Name="LblValidacion" FontSize="13" FontAttributes="Bold" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Regla 3: cálculo automático de tallos -->
+            <Border Style="{StaticResource Tarjeta}">
+                <Grid ColumnDefinitions="*,Auto">
+                    <VerticalStackLayout>
+                        <Label Text="Tallos (calculado automáticamente)" Style="{StaticResource Etiqueta}" />
+                        <Label x:Name="LblReglaTallos" FontSize="12" TextColor="#777777" />
+                    </VerticalStackLayout>
+                    <Label x:Name="LblTallos" Grid.Column="1" Text="—" Style="{StaticResource ValorGrande}"
+                           VerticalOptions="Center" />
+                </Grid>
+            </Border>
+
+            <!-- Control de calidad -->
+            <Border Style="{StaticResource Tarjeta}">
+                <VerticalStackLayout Spacing="6">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label Text="¿Bonche rechazado?" Style="{StaticResource TituloSeccion}"
+                               TextColor="{StaticResource Rojo}" VerticalOptions="Center" />
+                        <Switch x:Name="SwRechazado" Grid.Column="1" OnColor="{StaticResource Rojo}"
+                                Toggled="OnRechazadoToggled" />
+                    </Grid>
+
+                    <VerticalStackLayout x:Name="PanelRechazo" IsVisible="False" Spacing="6">
+                        <Label Text="Causa del rechazo" Style="{StaticResource Etiqueta}" />
+                        <Picker x:Name="PkCausa"
+                                SelectedIndexChanged="OnCausaCambiada" />
+                        <Entry x:Name="EntOtraCausa" Placeholder="Describa la causa" IsVisible="False" />
+                        <Label Text="Los bonches rechazados no cuentan para la capacidad de la caja."
+                               FontSize="12" TextColor="#777777" />
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+            </Border>
+
+            <Button Text="Guardar bonche" Style="{StaticResource BotonPrimario}" Clicked="OnGuardarClicked" />
+            <Button x:Name="BtnEliminar" Text="Eliminar bonche" Style="{StaticResource BotonPeligro}"
+                    IsVisible="False" Clicked="OnEliminarClicked" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

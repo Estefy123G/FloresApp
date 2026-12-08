@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:FloresApp.Models"
+             x:Class="FloresApp.Views.CajaDetallePage"
+             Title="Caja"
+             BackgroundColor="{StaticResource Fondo}">
+
+    <!-- Toda la página es un CollectionView: el maestro va en el Header y los bonches son los ítems -->
+    <CollectionView x:Name="CvBonches" Margin="12,0"
+                    SelectionMode="Single"
+                    SelectionChanged="OnBoncheSeleccionado">
+        <CollectionView.ItemsLayout>
+            <LinearItemsLayout Orientation="Vertical" ItemSpacing="8" />
+        </CollectionView.ItemsLayout>
+
+        <!-- ===================== MAESTRO ===================== -->
+        <CollectionView.Header>
+            <VerticalStackLayout Spacing="10" Padding="0,12,0,8">
+
+                <Border x:Name="BannerCerrada" IsVisible="False" BackgroundColor="#ECEFF1"
+                        StrokeThickness="0" StrokeShape="RoundRectangle 8" Padding="10">
+                    <Label Text="🔒 Caja cerrada: no se puede editar. Para modificarla, reábrala indicando el motivo."
+                           TextColor="#37474F" FontSize="13" />
+                </Border>
+
+                <!-- Datos de la caja -->
+                <Border Style="{StaticResource Tarjeta}">
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="Datos de la caja" Style="{StaticResource TituloSeccion}" />
+
+                        <Label Text="Cliente" Style="{StaticResource Etiqueta}" />
+                        <Entry x:Name="EntCliente" Placeholder="Ej.: Flores del Norte LLC" />
+
+                        <Label Text="Tipo de caja (QB = 4 bonches, HB = 8 bonches)" Style="{StaticResource Etiqueta}" />
+                        <Picker x:Name="PkTipo" />
+
+                        <Label Text="Código de etiqueta" Style="{StaticResource Etiqueta}" />
+                        <Entry x:Name="EntEtiqueta" Placeholder="Ej.: EXP-0001" />
+
+                        <HorizontalStackLayout Spacing="6">
+                            <Label Text="Estado:" Style="{StaticResource Etiqueta}" />
+                            <Label x:Name="LblEstado" FontAttributes="Bold" FontSize="13" />
+                        </HorizontalStackLayout>
+                        <Label x:Name="LblCierre" Style="{StaticResource Etiqueta}" IsVisible="False" />
+                        <Label x:Name="LblReapertura" Style="{StaticResource Etiqueta}" IsVisible="False" />
+
+                        <Button x:Name="BtnGuardar" Text="Crear caja" Margin="0,6,0,0"
+                                Style="{StaticResource BotonPrimario}" Clicked="OnGuardarCajaClicked" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- Todo lo siguiente aparece solo cuando la caja ya existe -->
+                <VerticalStackLayout x:Name="SeccionBonches" Spacing="10" IsVisible="False">
+
+                    <!-- Resumen en tiempo real (regla 4) -->
+                    <Border Style="{StaticResource Tarjeta}" BackgroundColor="{StaticResource VerdeClaro}">
+                        <VerticalStackLayout Spacing="6">
+                            <Label Text="Resumen de la caja" Style="{StaticResource TituloSeccion}" />
+                            <Grid ColumnDefinitions="*,*,*" ColumnSpacing="6">
+                                <VerticalStackLayout>
+                                    <Label Text="Bonches" Style="{StaticResource Etiqueta}" />
+                                    <Label x:Name="LblBonches" Text="0 / 0" Style="{StaticResource ValorGrande}" />
+                                </VerticalStackLayout>
+                                <VerticalStackLayout Grid.Column="1">
+                                    <Label Text="Total tallos" Style="{StaticResource Etiqueta}" />
+                                    <Label x:Name="LblTallos" Text="0" Style="{StaticResource ValorGrande}" />
+                                </VerticalStackLayout>
+                                <VerticalStackLayout Grid.Column="2">
+                                    <Label Text="Rechazados" Style="{StaticResource Etiqueta}" />
+                                    <Label x:Name="LblRechazados" Text="0" Style="{StaticResource ValorGrande}"
+                                           TextColor="{StaticResource Rojo}" />
+                                </VerticalStackLayout>
+                            </Grid>
+                            <ProgressBar x:Name="PbCapacidad" ProgressColor="{StaticResource Verde}" />
+                            <Label x:Name="LblNumVariedades" Style="{StaticResource Etiqueta}" FontAttributes="Bold" />
+                            <Label x:Name="LblVariedades" TextColor="#212121" />
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <!-- Acciones del maestro -->
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+                        <Button x:Name="BtnCerrar" Text="Cerrar caja" Style="{StaticResource BotonPrimario}"
+                                Clicked="OnCerrarClicked" />
+                        <Button x:Name="BtnReabrir" Text="Reabrir caja" BackgroundColor="#F9A825"
+                                TextColor="White" CornerRadius="8" Clicked="OnReabrirClicked" />
+                        <Button x:Name="BtnEliminar" Grid.Column="1" Text="Eliminar caja"
+                                Style="{StaticResource BotonPeligro}" Clicked="OnEliminarClicked" />
+                    </Grid>
+
+                    <!-- Encabezado del detalle -->
+                    <Grid ColumnDefinitions="*,Auto" Margin="0,6,0,0">
+                        <Label Text="Bonches de la caja" Style="{StaticResource TituloSeccion}"
+                               VerticalOptions="Center" />
+                        <Button x:Name="BtnAgregar" Grid.Column="1" Text="+ Bonche"
+                                Style="{StaticResource BotonPrimario}" Padding="14,0" HeightRequest="40"
+                                Clicked="OnAgregarBoncheClicked" />
+                    </Grid>
+                </VerticalStackLayout>
+            </VerticalStackLayout>
+        </CollectionView.Header>
+
+        <!-- ===================== DETALLE ===================== -->
+        <CollectionView.ItemTemplate>
+            <DataTemplate x:DataType="models:Bonche">
+                <Border Style="{StaticResource Tarjeta}" BackgroundColor="{Binding ColorFondo}">
+                    <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto,Auto" RowSpacing="2">
+                        <Label Text="{Binding NombreVariedad}" FontAttributes="Bold" FontSize="16"
+                               TextColor="#212121" />
+                        <Label Grid.Column="1" Text="{Binding Medidas}" FontSize="13" TextColor="#444444" />
+                        <Label Grid.Row="1" Grid.ColumnSpan="2" Text="{Binding Detalle}" TextColor="#444444" />
+                        <Label Grid.Row="2" Grid.ColumnSpan="2" Text="{Binding EstadoTexto}"
+                               TextColor="{Binding ColorEstado}" FontAttributes="Bold" FontSize="13" />
+                    </Grid>
+                </Border>
+            </DataTemplate>
+        </CollectionView.ItemTemplate>
+
+        <CollectionView.Footer>
+            <BoxView HeightRequest="20" Color="Transparent" />
+        </CollectionView.Footer>
+    </CollectionView>
+</ContentPage>

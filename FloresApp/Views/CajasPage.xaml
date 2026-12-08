@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:FloresApp.Models"
+             x:Class="FloresApp.Views.CajasPage"
+             Title="Cajas de exportación"
+             BackgroundColor="{StaticResource Fondo}">
+
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="Rechazos" Clicked="OnReporteClicked" />
+    </ContentPage.ToolbarItems>
+
+    <Grid RowDefinitions="Auto,*,Auto" Padding="12" RowSpacing="10">
+
+        <Label x:Name="LblContador" Style="{StaticResource Etiqueta}" />
+
+        <CollectionView x:Name="CvCajas" Grid.Row="1"
+                        SelectionMode="Single"
+                        SelectionChanged="OnCajaSeleccionada">
+            <CollectionView.ItemsLayout>
+                <LinearItemsLayout Orientation="Vertical" ItemSpacing="8" />
+            </CollectionView.ItemsLayout>
+
+            <CollectionView.EmptyView>
+                <Label Text="No hay cajas registradas.&#10;Pulse «+ Nueva caja» para empezar."
+                       HorizontalTextAlignment="Center" TextColor="Gray" Margin="20,60" />
+            </CollectionView.EmptyView>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:Caja">
+                    <Border Style="{StaticResource Tarjeta}">
+                        <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto,Auto" RowSpacing="2">
+                            <Label Text="{Binding CodigoEtiqueta}" FontSize="17"
+                                   FontAttributes="Bold" TextColor="#212121" />
+                            <Border Grid.Column="1" BackgroundColor="{Binding ColorEstado}"
+                                    StrokeThickness="0" StrokeShape="RoundRectangle 8" Padding="10,2">
+                                <Label Text="{Binding Estado}" TextColor="White" FontSize="12" />
+                            </Border>
+                            <Label Grid.Row="1" Grid.ColumnSpan="2" Text="{Binding Encabezado}"
+                                   TextColor="#444444" />
+                            <Label Grid.Row="2" Grid.ColumnSpan="2" Text="{Binding Resumen}"
+                                   TextColor="{StaticResource Verde}" FontSize="13" />
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <Button Grid.Row="2" Text="+ Nueva caja" Style="{StaticResource BotonPrimario}"
+                Clicked="OnNuevaCajaClicked" />
+    </Grid>
+</ContentPage>
